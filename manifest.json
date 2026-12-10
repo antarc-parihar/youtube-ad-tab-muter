@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "YouTube Ad Tab Muter",
+    "version": "1.0.0",
+    "author": "SHUBHAM PARIHAR",
+    "description": "Automatically mutes the YouTube tab during ads and unmutes when the video resumes.",
+    "permissions": [
+        "storage"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.youtube.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
